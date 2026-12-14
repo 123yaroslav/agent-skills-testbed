@@ -15,6 +15,7 @@ services:
     mem_limit: 1g
 
   worker:
+    build: .
     image: skills-testbed
     command: skills-testbed worker
     environment: *env

@@ -38,7 +38,7 @@ jobs:
             return "${PIPESTATUS[0]}"
           }
           check neutral-wording
-          if check broken-units; then echo "the broken edit was not blocked"; exit 1; fi
+          if check broken-border; then echo "the broken edit was not blocked"; exit 1; fi
       - name: Logs
         if: failure()
         run: docker compose logs

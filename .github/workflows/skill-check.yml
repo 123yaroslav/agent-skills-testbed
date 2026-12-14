@@ -69,6 +69,8 @@ jobs:
           fi
           git worktree add ../base "$BASE"
           uv run --no-sync skills-testbed serve &
+          server=$!
+          trap 'kill $server; wait $server || true' EXIT  # no writes while it is saved
           code=0
           for skill in $SKILLS; do
             uv run --no-sync skills-testbed check --skill "$skill" --old ../base/skills \
