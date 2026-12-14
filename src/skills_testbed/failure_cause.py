@@ -50,6 +50,11 @@ class FailedRun:
     with_skills: bool
     result: Mapping[str, Any]  # result.json of the run
     events: Sequence[Mapping[str, Any]]  # the ACP log
+    # Known only for runs of the testbed itself, SkillsBench logs do not have them.
+    task: str = ""
+    skill_text: str = ""
+    check_output: str = ""
+    skill_edit: str = ""  # diff of the skill in the checked PR, empty for the old version
 
 
 @dataclass(frozen=True)
@@ -89,6 +94,8 @@ def sure_rules(run: FailedRun) -> Verdict | None:
     rollout = run.result.get("rollout_name")
     if rollout and rollout != run.trial:
         return Verdict(Cause.INFRASTRUCTURE, "provenance_mismatch")
+    if run.result.get("provider_error"):
+        return Verdict(Cause.INFRASTRUCTURE, "provider_error", str(run.result["provider_error"]))
     if run.result.get("verifier_error"):
         return Verdict(Cause.SCENARIO_ERROR, "verifier_error")
     return None
@@ -137,6 +144,14 @@ def compress(run: FailedRun, head: int = 15, tail: int = 60) -> str:
     lines += [f"({e['type']}) {_clean(str(e['text']), 700)}" for e in messages[-3:]]
     last = run.events[-1].get("type") if run.events else "none"
     lines.append(f"\nlog ends with: {last}")
+    for name, text in (
+        ("TASK", run.task),
+        ("TEXT OF THE SKILL MADE FOR THIS TASK", run.skill_text),
+        ("EDIT OF THE SKILL LIBRARY IN THIS PR", run.skill_edit),
+        ("CHECKER OUTPUT", run.check_output),
+    ):
+        if text:
+            lines += ["", name, _clean(text, 6000)]
     return "\n".join(lines)
 
 
@@ -166,8 +181,23 @@ Answer with one JSON object and nothing else:
 
 
 def build_prompt(run: FailedRun) -> str:
-    return "Failed run log:\n\n" + compress(run)
+    hints = (SKILL_HINT if run.skill_text else "") + (EDIT_HINT if run.skill_edit else "")
+    return "Failed run log:\n\n" + compress(run) + hints
 
+
+# Added to the prompt only when the text of the skill is known, that is for runs of the testbed.
+SKILL_HINT = """
+
+Compare the log with the text of the skill. If the agent did what the skill says and the result \
+is wrong because the skill lost a rule, states a wrong rule or has a typo in a command, the cause \
+is skill_bug, even if the agent noticed the problem. If the skill is right and the agent did not \
+do what it says, the cause is skipped_step or agent_error."""
+EDIT_HINT = """
+
+The edit shows what the PR changed, lines with "-" were removed, lines with "+" were added. \
+Check whether the edit explains the checker output. If the removed or changed line is exactly the \
+rule whose absence gives this wrong result, the cause is skill_bug. If the edit is about something \
+else, ignore it."""
 
 Ask = Callable[[str, str], str]  # (system prompt, user prompt) -> model text
 

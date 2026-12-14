@@ -24,9 +24,9 @@ repos:
     rev: v2.4.0
     hooks:
       - id: mypy
-        files: ^(src|scripts|tests)/
+        files: ^(src|scripts|tests|loadtest)/
         args: [--strict]
-        additional_dependencies: [pytest]
+        additional_dependencies: [pytest, fastapi, uvicorn, httpx]
 
   # The project works with LLM API keys, so scan every commit for secrets.
   - repo: https://github.com/gitleaks/gitleaks
