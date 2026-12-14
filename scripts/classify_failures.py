@@ -15,7 +15,6 @@ import argparse
 import csv
 import hashlib
 import json
-import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -30,6 +29,7 @@ from skills_testbed.failure_cause import (
     parse_answer,
     sure_rules,
 )
+from skills_testbed.llm import ask_claude
 from skills_testbed.splits import split_of
 from skills_testbed.trajectory import read_events
 
@@ -64,35 +64,6 @@ def read_cache() -> dict[str, dict[str, Any]]:
         return {}
     lines = CACHE.read_text(encoding="utf-8").splitlines()
     return {d["prompt_hash"]: d for d in (json.loads(line) for line in lines if line)}
-
-
-def ask_claude(model: str, system: str, prompt: str) -> tuple[str, float]:
-    """One headless Claude Code call without tools, settings or MCP servers."""
-    result = subprocess.run(  # noqa: S603 (fixed arguments, prompt goes to stdin)
-        [  # noqa: S607 (claude from PATH)
-            "claude",
-            "-p",
-            "--model",
-            model,
-            "--output-format",
-            "json",
-            "--no-session-persistence",
-            "--setting-sources",
-            "",
-            "--strict-mcp-config",
-            "--tools",
-            "",
-            "--system-prompt",
-            system,
-        ],
-        input=prompt,
-        capture_output=True,
-        text=True,
-        timeout=300,
-        check=True,
-    )
-    data = json.loads(result.stdout)
-    return str(data.get("result", "")), float(data.get("total_cost_usd") or 0.0)
 
 
 def classify(run: FailedRun, model: str, cache: dict[str, dict[str, Any]]) -> tuple[Verdict, float]:
