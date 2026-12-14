@@ -1,0 +1,33 @@
+# API and worker in separate containers, they share only the database file.
+services:
+  api:
+    build: .
+    image: skills-testbed
+    command: skills-testbed serve --host 0.0.0.0 --workers ${API_WORKERS:-2} --no-worker
+    ports: ["127.0.0.1:8000:8000"]
+    environment: &env
+      TESTBED_RUNNER: ${TESTBED_RUNNER:-replay}
+      TESTBED_TOKEN: ${TESTBED_TOKEN:-}
+      TESTBED_MAX_QUEUE: ${TESTBED_MAX_QUEUE:-100}
+    volumes: [state:/data]
+    restart: unless-stopped
+    cpus: ${API_CPUS:-2}
+    mem_limit: 1g
+
+  worker:
+    image: skills-testbed
+    command: skills-testbed worker
+    environment: *env
+    volumes: [state:/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path;
+        from skills_testbed.store import Store;
+        age = Store(Path('/data/testbed.db')).worker_age();
+        raise SystemExit(age is None or age > 30)"]
+      interval: 10s
+    depends_on: {api: {condition: service_healthy}}
+    mem_limit: 1g
+
+volumes:
+  state:
