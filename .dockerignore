@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!skills
+!examples
+!data/processed/recorded_runs.jsonl
+**/__pycache__
+**/.DS_Store

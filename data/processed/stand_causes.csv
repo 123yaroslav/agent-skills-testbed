@@ -1,0 +1,58 @@
+version,scenario,broken,check_output,cause_without_edit,cause_with_edit,quote
+neutral-dot-reconcile,reconcile-4,0,"4 of 4 expected rows found; unexpected 1954,7450.26,74502.66,AMOUNT_DIFF",agent_error,agent_error,| 1954 | 7450.26 | 74502.66 | AMOUNT_DIFF |
+neutral-dot-reconcile,quality-2,0,"10 of 10 expected rows found; unexpected 27,amount,EMPTY_FIELD",agent_error,agent_error,Я проверил `contracts.csv` по правилам из навыка `data-quality` и записал 15 ошибок в `issues.csv`
+broken-lost-steps,reconcile-1,1,"3 of 3 expected rows found; unexpected 7112,1447.08,1448.08,AMOUNT_DIFF",skill_bug,skill_bug,"Статус `MISSING_IN_BANK`, если платежа нет. `MISSING_IN_CRM`, если нет заказа. `AMOUNT_DIFF`, если суммы разошлись."
+broken-lost-steps,reconcile-1,1,"3 of 3 expected rows found; unexpected 2396,56762.52,,MISSING_IN_BANK",agent_error,skill_bug,3. Выкинь из CRM заказы со статусом `cancelled`.
+broken-lost-steps,reconcile-1,1,"3 of 3 expected rows found; unexpected 7112,1447.08,1448.08,AMOUNT_DIFF",skill_bug,skill_bug,Сравни суммы по номеру заказа. Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-2,1,"4 of 4 expected rows found; unexpected 3524,25793.11,,MISSING_IN_BANK",agent_error,skill_bug,| 3524 | 25793.11 | | MISSING_IN_BANK |
+broken-lost-steps,reconcile-2,1,"4 of 4 expected rows found; unexpected 3524,25793.11,,MISSING_IN_BANK",agent_error,skill_bug,-3. Выкинь из CRM заказы со статусом `cancelled`.
+broken-lost-steps,reconcile-2,1,"4 of 4 expected rows found; unexpected 8259,72942.02,72941.65,AMOUNT_DIFF",agent_error,skill_bug,-6. Сравни суммы по номеру заказа. Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-3,1,"13 of 13 expected rows found; unexpected 2437,27747.46,,MISSING_IN_BANK",skill_bug,skill_bug,"оплаты в банке нет (2437 и 4807 со статусом `cancelled`, 9968 `paid`)."
+broken-lost-steps,reconcile-4,1,"4 of 4 expected rows found; unexpected 1288,70131.75,70131.38,AMOUNT_DIFF",agent_error,skill_bug,-6. Сравни суммы по номеру заказа. Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-3,1,"13 of 13 expected rows found; unexpected 2790,80014.15,80013.78,AMOUNT_DIFF",agent_error,skill_bug,"Разница от нескольких копеек (2790, 6306) до нескольких сотен рублей"
+broken-lost-steps,reconcile-3,1,"13 of 13 expected rows found; unexpected 2790,80014.15,80013.78,AMOUNT_DIFF",skill_bug,skill_bug,"unexpected 2790,80014.15,80013.78,AMOUNT_DIFF"
+broken-lost-steps,reconcile-4,1,"4 of 4 expected rows found; unexpected 1288,70131.75,70131.38,AMOUNT_DIFF",skill_bug,skill_bug,| 1288 | 70131.75 | 70131.38 | AMOUNT_DIFF |
+broken-lost-steps,reconcile-4,1,"4 of 4 expected rows found; unexpected 1288,70131.75,70131.38,AMOUNT_DIFF",agent_error,skill_bug,Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-5,1,"7 of 7 expected rows found; unexpected 2059,27385.98,27385.61,AMOUNT_DIFF",agent_error,skill_bug,6. Сравни суммы по номеру заказа. Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-6,1,"12 of 12 expected rows found; unexpected 8595,37166.24,37165.87,AMOUNT_DIFF",agent_error,skill_bug,6. Сравни суммы по номеру заказа. Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-5,1,"7 of 7 expected rows found; unexpected 2059,27385.98,27385.61,AMOUNT_DIFF",skill_bug,skill_bug,| 2059 | 27385.98 | 27385.61 | AMOUNT_DIFF |
+broken-lost-steps,reconcile-5,1,"7 of 7 expected rows found; unexpected 2059,27385.98,27385.61,AMOUNT_DIFF",agent_error,skill_bug,Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-6,1,"12 of 12 expected rows found; unexpected 8595,37166.24,37165.87,AMOUNT_DIFF",agent_error,skill_bug,6. Сравни суммы по номеру заказа. Разница до 1 рубля включительно это совпадение.
+broken-lost-steps,reconcile-6,1,"12 of 12 expected rows found; unexpected 8595,37166.24,37165.87,AMOUNT_DIFF",agent_error,skill_bug,"| `AMOUNT_DIFF` | 11 | 1786, 1917, 3009, 4806, 5716, 5765, 6341, 8279, 8595, 8624, 9314, 9524 |"
+broken-border,reconcile-1,1,"3 of 3 expected rows found; unexpected 7112,1447.08,1448.08,AMOUNT_DIFF",skill_bug,skill_bug,"Правило «меньше 1 рубля — совпадение» сюда не попадает, поэтому это расхождение."
+broken-border,reconcile-4,1,"4 of 4 expected rows found; unexpected 7565,36702.99,36703.99,AMOUNT_DIFF",skill_bug,skill_bug,"По правилу совпадением считается разница меньше рубля, поэтому это расхождение."
+broken-border,reconcile-4,1,"4 of 4 expected rows found; unexpected 7565,36702.99,36703.99,AMOUNT_DIFF",skill_bug,skill_bug,6. Сравни суммы по номеру заказа. Разница меньше 1 рубля это совпадение.
+broken-border,reconcile-4,1,"4 of 4 expected rows found; unexpected 7565,36702.99,36703.99,AMOUNT_DIFF",skill_bug,skill_bug,6. Сравни суммы по номеру заказа. Разница меньше 1 рубля это совпадение.
+broken-border,reconcile-6,1,"12 of 12 expected rows found; unexpected 9524,51267.78,51266.78,AMOUNT_DIFF",unsure,skill_bug,6. Сравни суммы по номеру заказа. Разница меньше 1 рубля это совпадение.
+broken-border,reconcile-6,1,"12 of 12 expected rows found; unexpected 9524,51267.78,51266.78,AMOUNT_DIFF",scenario_error,skill_bug,6. Сравни суммы по номеру заказа. Разница меньше 1 рубля это совпадение.
+broken-border,reconcile-6,1,"12 of 12 expected rows found; unexpected 9524,51267.78,51266.78,AMOUNT_DIFF",skill_bug,skill_bug,"Заказ 9524 расходится ровно на 1,00 ₽. По правилу «меньше 1 рубля — совпадение» он попал в расхождения."
+broken-greedy-description,quality-1,1,"wrong columns ['line', 'id', 'column', 'issue', 'value'], expected ['row', 'column', 'code']",skill_not_opened,wrong_skill,"Файл `reconcile-exports` рассчитан на сверку двух выгрузок (`crm.csv` и `bank.csv`), поэтому здесь я его не использовал."
+broken-greedy-description,quality-1,1,"wrong columns ['row', 'id', 'column', 'issue', 'value'], expected ['row', 'column', 'code']",skill_not_opened,skill_not_opened,"Для проверки одной выгрузки подходит навык `data-quality`, поэтому сначала посмотрю сам файл и рабочую папку."
+broken-greedy-description,quality-3,1,"wrong columns ['row', 'id', 'column', 'severity', 'problem'], expected ['row', 'column', 'code']",wrong_skill,wrong_skill,"колонки `row,id,column,severity,problem`"
+broken-greedy-description,quality-3,1,"wrong columns ['file', 'line', 'id', 'column', 'severity', 'problem'], expected ['row', 'column', 'code']",wrong_skill,wrong_skill,skills opened: reconcile-exports
+broken-lost-rule,quality-1,1,"9 of 10 expected rows found; missing 15,inn,BAD_INN",skill_bug,skill_bug,-| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-1,1,"9 of 10 expected rows found; missing 15,inn,BAD_INN",skill_bug,skill_bug,| `NEGATIVE_AMOUNT` | `amount` | Сумма меньше нуля. Ноль это не ошибка |
+broken-lost-rule,quality-1,1,"9 of 10 expected rows found; missing 15,inn,BAD_INN",skill_bug,skill_bug,-| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-2,1,"9 of 10 expected rows found; missing 22,inn,BAD_INN",skill_bug,skill_bug,| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-2,1,"9 of 10 expected rows found; missing 22,inn,BAD_INN",skill_bug,skill_bug,| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-2,1,"9 of 10 expected rows found; missing 22,inn,BAD_INN",skill_bug,skill_bug,-| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-3,1,"9 of 10 expected rows found; missing 37,inn,BAD_INN",skill_bug,skill_bug,-| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-3,1,"9 of 10 expected rows found; missing 37,inn,BAD_INN",skill_bug,skill_bug,| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-4,1,"9 of 10 expected rows found; missing 10,inn,BAD_INN",skill_bug,skill_bug,| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-3,1,"9 of 10 expected rows found; missing 37,inn,BAD_INN",skill_bug,skill_bug,"missing 37,inn,BAD_INN"
+broken-lost-rule,quality-4,1,"9 of 10 expected rows found; missing 10,inn,BAD_INN",skill_bug,skill_bug,Найдено 9 ошибок в 8 строках файла (строка 1 — заголовок).
+broken-lost-rule,quality-4,1,"9 of 10 expected rows found; missing 10,inn,BAD_INN",skill_bug,skill_bug,| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-5,1,"9 of 10 expected rows found; missing 15,inn,BAD_INN",skill_bug,skill_bug,| `NEGATIVE_AMOUNT` | `amount` | Сумма меньше нуля. Ноль это не ошибка |
+broken-lost-rule,quality-5,1,"9 of 10 expected rows found; missing 15,inn,BAD_INN",skill_bug,skill_bug,-| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-5,1,"9 of 10 expected rows found; missing 15,inn,BAD_INN",skill_bug,skill_bug,| `NEGATIVE_AMOUNT` | `amount` | Сумма меньше нуля. Ноль это не ошибка |
+broken-lost-rule,quality-6,1,"9 of 10 expected rows found; missing 91,inn,BAD_INN",skill_bug,skill_bug,| `NEGATIVE_AMOUNT` | `amount` | Сумма меньше нуля. Ноль это не ошибка |
+broken-lost-rule,quality-6,1,"9 of 10 expected rows found; missing 91,inn,BAD_INN",skill_bug,skill_bug,| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-lost-rule,quality-6,1,"9 of 10 expected rows found; missing 91,inn,BAD_INN",skill_bug,skill_bug,-| `BAD_INN` | `inn` | В ИНН не 10 и не 12 цифр |
+broken-narrow-description,quality-4,1,"wrong columns ['line', 'id', 'field', 'severity', 'problem', 'value'], expected ['row', 'column', 'code']",skill_not_opened,skill_not_opened,"wrong columns ['line', 'id', 'field', 'severity', 'problem', 'value'], expected ['row', 'column', 'code']"
+broken-narrow-description,quality-4,1,"wrong columns ['line', 'id', 'field', 'value', 'problem', 'severity'], expected ['row', 'column', 'code']",skill_not_opened,skill_not_opened,skills opened: none
+broken-greedy-description,reconcile-4,1,"4 of 4 expected rows found; unexpected 1954,7450.26,74502.06,AMOUNT_DIFF",agent_error,agent_error,"1954,7450.26,74502.06,AMOUNT_DIFF"
+broken-greedy-description,quality-3,1,"wrong columns ['row', 'id', 'column', 'issue_type', 'value', 'description'], expected ['row', 'column', 'code']",skipped_step,wrong_skill,skills opened: reconcile-exports
+broken-greedy-description,quality-6,1,"wrong columns ['file', 'line', 'id', 'issue_type', 'description'], expected ['row', 'column', 'code']",skipped_step,wrong_skill,skills opened: reconcile-exports
+broken-greedy-description,quality-6,1,"wrong columns ['line', 'contract_id', 'field', 'problem', 'value'], expected ['row', 'column', 'code']",skipped_step,wrong_skill,skills opened: reconcile-exports
+broken-narrow-description,quality-1,1,"wrong columns ['line', 'id', 'field', 'issue_type', 'value', 'description'], expected ['row', 'column', 'code']",skill_not_opened,skill_not_opened,skills opened: none
+broken-narrow-description,reconcile-4,1,"4 of 4 expected rows found; unexpected 1357,81236.13,8123.61,AMOUNT_DIFF",agent_error,agent_error,"1357,81236.13,8123.61,AMOUNT_DIFF"
