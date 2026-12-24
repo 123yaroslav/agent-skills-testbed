@@ -1,0 +1,46 @@
+%% Source of docs/architecture.png
+%% npx -y @mermaid-js/mermaid-cli@11 -i docs/architecture.mmd -o docs/architecture.png -b white -s 2
+flowchart LR
+    AUTHOR(["Автор навыка"])
+    OWNER(["Владелец<br/>библиотеки"])
+
+    subgraph GH["GitHub"]
+        PR["PR с правкой<br/>навыка"]
+        STATUS["Статус и отчет<br/>в PR"]
+    end
+
+    subgraph RUNNER["Раннер GitHub Actions, одна машина на проверку"]
+        CLI["Клиент<br/>skills-testbed check"]
+        API["API на FastAPI<br/>прием проверок,<br/>статус, отчет"]
+        DB[("SQLite<br/>очередь, кэш запусков,<br/>ответы LLM")]
+        LOGS[("Логи<br/>запусков")]
+        subgraph WORKER["Воркер"]
+            PLAN["Планировщик<br/>соседи, кэш, добор,<br/>бюджет, перезапуски"]
+            TEST["Тест<br/>«стало хуже»"]
+            WHY["Классификатор<br/>причин провала"]
+            JUDGE["LLM-судья<br/>для текста"]:::later
+        end
+        subgraph BOX["Песочница, до 8 одновременно"]
+            AGENT["Claude Code,<br/>навыки и файлы<br/>сценария"]
+        end
+        CHECK["Проверка<br/>результата кодом"]
+    end
+
+    CLAUDE["API Anthropic"]
+
+    AUTHOR --> PR --> CLI
+    CLI -- "POST /v1/checks" --> API
+    API <--> DB
+    DB <--> PLAN
+    PLAN --> AGENT --> CHECK --> PLAN
+    AGENT --> LOGS
+    PLAN --> TEST
+    PLAN --> WHY
+    PLAN -.-> JUDGE
+    AGENT <--> CLAUDE
+    WHY <--> CLAUDE
+    CLI -- "GET /report" --> STATUS
+    STATUS --> AUTHOR
+    STATUS --> OWNER
+
+    classDef later stroke-dasharray: 5 5

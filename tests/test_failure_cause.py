@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 from skills_testbed.failure_cause import (
@@ -84,6 +85,15 @@ def test_prompt_shows_failed_output_and_last_message() -> None:
     assert "skills opened: xlsx" in prompt
     assert "permission denied" in prompt
     assert "I wrote the report" in prompt
+
+
+def test_skill_and_edit_reach_the_prompt_only_when_known() -> None:
+    bare = run([SKILL, DONE])
+    assert "EDIT OF THE SKILL" not in build_prompt(bare)
+    assert "skill_bug" not in build_prompt(bare)
+    full = build_prompt(replace(bare, skill_text="rule 1", skill_edit="-rule 2"))
+    assert "-rule 2" in full
+    assert "Check whether the edit explains" in full
 
 
 def test_actions() -> None:

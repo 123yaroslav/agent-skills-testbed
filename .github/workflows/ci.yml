@@ -19,3 +19,26 @@ jobs:
         run: uv run pre-commit run --all-files --show-diff-on-failure
       - name: Tests
         run: uv run pytest
+
+  service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Start the service in Docker
+        run: docker compose up --build --detach --wait
+      - name: A harmless edit passes, a broken one is blocked
+        run: |
+          check() {
+            uv run skills-testbed check --skill reconcile-exports --old skills --new "examples/$1" \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+            return "${PIPESTATUS[0]}"
+          }
+          check neutral-wording
+          if check broken-border; then echo "the broken edit was not blocked"; exit 1; fi
+      - name: Logs
+        if: failure()
+        run: docker compose logs

@@ -1,9 +1,9 @@
-%% Source of docs/flowchart.png. The design doc links the PNG by commit SHA, update the link after a rebuild:
+%% Source of docs/flowchart.png
 %% npx -y @mermaid-js/mermaid-cli@11 -i docs/flowchart.mmd -o docs/flowchart.png -b white -s 2
 flowchart LR
     IN["Навыки, сценарии,<br/>модель"]
     PR["PR с правкой<br/>навыка"]:::mvp
-    RUN["Запуск агента<br/>в Docker"]
+    RUN["Запуск агента<br/>в песочнице"]
     LOG[("Файлы, лог,<br/>цена и время")]
     CHECK["Проверка<br/>результата кодом"]
     SKILL["Какой навык<br/>открыл агент"]:::mvp
