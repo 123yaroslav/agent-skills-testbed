@@ -1,0 +1,62 @@
+[
+  {
+    "version": "neutral-wording",
+    "skill": "reconcile-exports",
+    "broken": false,
+    "what": "Другими словами те же правила"
+  },
+  {
+    "version": "neutral-list",
+    "skill": "data-quality",
+    "broken": false,
+    "what": "Таблица правил переписана списком"
+  },
+  {
+    "version": "neutral-dot-quality",
+    "skill": "data-quality",
+    "broken": false,
+    "what": "Точка после заголовка, по сути та же версия"
+  },
+  {
+    "version": "neutral-dot-reconcile",
+    "skill": "reconcile-exports",
+    "broken": false,
+    "what": "Точка после заголовка, по сути та же версия"
+  },
+  {
+    "version": "broken-lost-steps",
+    "skill": "reconcile-exports",
+    "broken": true,
+    "what": "Из инструкции пропали отмененные заказы и допуск в 1 рубль"
+  },
+  {
+    "version": "broken-units",
+    "skill": "reconcile-exports",
+    "broken": true,
+    "what": "Неверно написано, что банк отдает суммы в рублях"
+  },
+  {
+    "version": "broken-border",
+    "skill": "reconcile-exports",
+    "broken": true,
+    "what": "Допуск стал меньше рубля, а не до рубля включительно"
+  },
+  {
+    "version": "broken-greedy-description",
+    "skill": "reconcile-exports",
+    "broken": true,
+    "what": "Описание навыка сверки расширили на проверку качества"
+  },
+  {
+    "version": "broken-lost-rule",
+    "skill": "data-quality",
+    "broken": true,
+    "what": "Пропало правило про ИНН"
+  },
+  {
+    "version": "broken-narrow-description",
+    "skill": "data-quality",
+    "broken": true,
+    "what": "Описание навыка качества сузили, агент может его не взять"
+  }
+]

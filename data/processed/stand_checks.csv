@@ -1,0 +1,11 @@
+version,skill,broken,what,status,stages,p_first,p_last,old_rate,new_rate,right_skill_new,runs_made,cost_usd,seconds
+neutral-wording,reconcile-exports,0,Другими словами те же правила,passed,1,1.000000,1.000000,1.0000,1.0000,0.9167,53,0.3021,188
+neutral-list,data-quality,0,Таблица правил переписана списком,passed,1,1.000000,1.000000,1.0000,1.0000,0.9444,36,0.2097,311
+neutral-dot-quality,data-quality,0,"Точка после заголовка, по сути та же версия",passed,1,1.000000,1.000000,1.0000,1.0000,1.0000,36,0.1991,429
+neutral-dot-reconcile,reconcile-exports,0,"Точка после заголовка, по сути та же версия",passed,2,0.250000,0.500000,0.9833,0.9667,0.9833,84,0.4801,1127
+broken-lost-steps,reconcile-exports,1,Из инструкции пропали отмененные заказы и допуск в 1 рубль,blocked,1,0.000000,0.000000,1.0000,0.5000,1.0000,36,0.2343,539
+broken-units,reconcile-exports,1,"Неверно написано, что банк отдает суммы в рублях",passed,1,1.000000,1.000000,1.0000,1.0000,1.0000,36,0.2107,534
+broken-border,reconcile-exports,1,"Допуск стал меньше рубля, а не до рубля включительно",blocked,1,0.001250,0.001250,1.0000,0.8056,1.0000,36,0.2072,540
+broken-greedy-description,reconcile-exports,1,Описание навыка сверки расширили на проверку качества,blocked,2,0.040000,0.012346,0.9833,0.8667,0.5000,60,0.3743,910
+broken-lost-rule,data-quality,1,Пропало правило про ИНН,blocked,1,0.000000,0.000000,1.0000,0.5000,1.0000,36,0.2082,553
+broken-narrow-description,data-quality,1,"Описание навыка качества сузили, агент может его не взять",warning,2,0.200000,0.172840,0.9833,0.9333,0.6500,60,0.3705,752

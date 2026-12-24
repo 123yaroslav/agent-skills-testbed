@@ -6,14 +6,29 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Yaroslav Rogoza" }]
-dependencies = []
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+]
+
+[project.scripts]
+skills-testbed = "skills_testbed.cli:main"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "mypy>=1.18",
     "pre-commit>=4.3",
     "pytest>=8.4",
     "ruff>=0.17",
+]
+eda = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.17.2",
+    "nbformat>=5.11.1",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
 ]
 
 [build-system]
@@ -46,6 +61,10 @@ select = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]  # assert is the point of tests
+"notebooks/**" = ["RUF001", "RUF003"]  # plot labels are in Russian
+# Prompts, API descriptions and the report are in Russian
+"src/skills_testbed/{scenarios,report,api}.py" = ["RUF001"]
+"loadtest/**" = ["RUF001"]
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -54,7 +73,11 @@ docstring-code-format = true
 python_version = "3.12"
 strict = true
 mypy_path = "src"
-files = ["src", "scripts", "tests"]
+files = ["src", "scripts", "tests", "loadtest"]
+
+[[tool.mypy.overrides]]
+module = ["pandas.*", "matplotlib.*"]  # only in the eda group, CI does not install it
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

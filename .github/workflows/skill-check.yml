@@ -1,0 +1,85 @@
+# Checks every PR that edits a skill. The service starts right here on the runner, takes the
+# edited skill, runs the agent and blocks the PR if the skill became worse.
+name: Skill check
+
+on:
+  pull_request:
+    paths: ["skills/**", ".github/workflows/skill-check.yml"]
+
+concurrency:
+  group: skill-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  skill-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      LABEL: PR ${{ github.event.pull_request.number }}
+      TESTBED_RUNNER: claude
+      CLAUDE_CODE_VERSION: 2.1.346  # part of the cache key, bump it on purpose
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find edited skills
+        id: edited
+        run: |
+          skills=$(git diff --name-only "$BASE"...HEAD -- skills | cut -d/ -f2 | sort -u \
+            | while read -r s; do
+                if git cat-file -e "$BASE:skills/$s/SKILL.md" 2>/dev/null \
+                  && [ -f "skills/$s/SKILL.md" ]; then echo "$s"; fi
+              done | xargs)
+          echo "skills=$skills" >> "$GITHUB_OUTPUT"
+          echo "Skills with an old version to compare with: ${skills:-none}"
+      - name: Sandbox for the agent
+        run: |
+          sudo apt-get install -y -q bubblewrap socat
+          # Ubuntu 24.04 forbids user namespaces to programs without an AppArmor profile.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --dev /dev --unshare-net --unshare-pid true
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --no-dev
+      - name: Install Claude Code
+        run: |
+          npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+          claude --version
+      - name: Runs of old versions
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: runs
+          key: testbed-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: testbed-
+      - name: Check edited skills
+        if: steps.edited.outputs.skills != ''
+        env:
+          SKILLS: ${{ steps.edited.outputs.skills }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # only this step sees the key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::No ANTHROPIC_API_KEY in the secrets, skills were not checked"
+            exit 0
+          fi
+          git worktree add ../base "$BASE"
+          uv run --no-sync skills-testbed serve &
+          server=$!
+          trap 'kill $server; wait $server || true' EXIT  # no writes while it is saved
+          code=0
+          for skill in $SKILLS; do
+            uv run --no-sync skills-testbed check --skill "$skill" --old ../base/skills \
+              --new skills --label "$LABEL" >> "$GITHUB_STEP_SUMMARY" || code=1
+          done
+          exit $code
+      - name: Save the runs, a blocked check has paid for them too
+        if: always() && steps.edited.outputs.skills != ''
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: runs
+          key: testbed-${{ github.run_id }}-${{ github.run_attempt }}
